@@ -20,8 +20,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/houston-night-1280.avif 1280w, assets/img/houston-night-1800.avif 1800w, assets/img/houston-night-2400.avif 2400w, assets/img/houston-night-3840.avif 3840w" imagesizes="(max-width:700px) 150vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/blue-marble-1280.avif 1280w, assets/img/blue-marble-1800.avif 1800w, assets/img/blue-marble-2400.avif 2400w, assets/img/blue-marble-3840.avif 3840w" imagesizes="(max-width:700px) 150vw, 140vh" fetchpriority="high">
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -41,6 +42,13 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+  <symbol id="i-call" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4.5"/><path d="M21 37h6"/><path d="M38 14a9 9 0 0 1 0 12M42 10a15 15 0 0 1 0 20" /></symbol>
+  <symbol id="i-dir" viewBox="0 0 48 48"><path d="M24 43C14 31 9.5 24.5 9.5 18a14.5 14.5 0 0 1 29 0c0 6.500-4.500 13-14.500 25z"/><circle cx="24" cy="18" r="5.500"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 48 48"><path d="M13 5v13a4.500 4.500 0 0 0 4.500 4.500V43M9 5v11M17 5v11"/><path d="M33 5c-4.500 4-5.500 10.500-4.500 17.500H33V43M33 5v38"/></symbol>
+  <symbol id="i-rev" viewBox="0 0 48 48"><path d="M6 9h36v24H25l-9 9v-9H6z"/><path d="M14 17h20M14 24h12"/></symbol>
+  <symbol id="i-hours" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17.500"/><path d="M24 13v11.500l7.500 4.500"/></symbol>
+  <symbol id="i-find" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M30.500 30.500L43 43"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
 </svg>
@@ -67,20 +75,31 @@
 
 <main id="main">
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-media" aria-hidden="true" data-par="0.28"><picture><source type="image/avif" srcset="assets/img/houston-night-1280.avif 1280w, assets/img/houston-night-1800.avif 1800w, assets/img/houston-night-2400.avif 2400w, assets/img/houston-night-3840.avif 3840w" sizes="(max-width:700px) 150vw, 100vw"><img src="assets/img/houston-night-2400.webp" srcset="assets/img/houston-night-1280.webp 1280w, assets/img/houston-night-1800.webp 1800w, assets/img/houston-night-2400.webp 2400w, assets/img/houston-night-3840.webp 3840w" sizes="(max-width:700px) 150vw, 100vw" width="3840" height="2560" alt="" fetchpriority="high" decoding="async"></picture></div>
-  <div class="wrap hero-in">
-    <h1><span class="ln"><span>A design that is</span></span><span class="ln"><span><em>out of this world.</em></span></span></h1>
-    <div class="hero-row">
-      <p class="lede">Lonestar Web Studios builds fast, beautiful websites for Houston's independent restaurants, coffee shops, burger joints and salons. We design yours first. You pay only if you love it.</p>
-      <div class="hero-actions"><a class="btn" href="#contact">Get a free draft <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn line" href="#work">See our work</a></div>
+<section class="hero" id="hero">
+  <div class="hero-stick">
+    <div class="hero-media earth" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="halo"></div>
+      <div class="earth-img"><picture><source type="image/avif" srcset="assets/img/blue-marble-1280.avif 1280w, assets/img/blue-marble-1800.avif 1800w, assets/img/blue-marble-2400.avif 2400w, assets/img/blue-marble-3840.avif 3840w" sizes="(max-width:700px) 150vw, 140vh"><img src="assets/img/blue-marble-2400.webp" srcset="assets/img/blue-marble-1280.webp 1280w, assets/img/blue-marble-1800.webp 1800w, assets/img/blue-marble-2400.webp 2400w, assets/img/blue-marble-3840.webp 3840w" sizes="(max-width:700px) 150vw, 140vh" width="3840" height="3840" alt="" fetchpriority="high" decoding="async"></picture></div>
+      <canvas class="globe"></canvas>
+      <div class="closeup"><template><picture><source type="image/avif" srcset="assets/img/gulf-coast-1280.avif 1280w, assets/img/gulf-coast-1800.avif 1800w, assets/img/gulf-coast-2400.avif 2400w, assets/img/gulf-coast-3840.avif 3840w" sizes="(max-width:700px) 150vw, 100vw"><img src="assets/img/gulf-coast-2400.webp" srcset="assets/img/gulf-coast-1280.webp 1280w, assets/img/gulf-coast-1800.webp 1800w, assets/img/gulf-coast-2400.webp 2400w, assets/img/gulf-coast-3840.webp 3840w" sizes="(max-width:700px) 150vw, 100vw" width="3840" height="2560" alt="" loading="lazy" decoding="async"></picture></template></div>
+      <div class="veil"></div>
     </div>
+    <div class="wrap hero-in">
+      <h1><span class="ln"><span>A design that is</span></span><span class="ln"><span><em>out of this world.</em></span></span></h1>
+      <div class="hero-row">
+        <p class="lede">Lonestar Web Studios builds fast, beautiful websites for Houston's independent restaurants, coffee shops, burger joints and salons. We design yours first. You pay only if you love it.</p>
+        <div class="hero-actions"><a class="btn" href="#contact">Get a free draft <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn line" href="#work">See our work</a></div>
+      </div>
+    </div>
+    <span class="hero-cap" aria-hidden="true">Earth &middot; Blue Marble 2012 &middot; NASA</span>
+    <div class="fly-hud" aria-hidden="true"><span>29.76&deg; N &nbsp; 95.37&deg; W</span><b>Houston, Texas</b></div>
+    <div class="scroll-hint" aria-hidden="true"><span>Scroll to enter Houston</span><i></i></div>
   </div>
-  <span class="hero-cap" aria-hidden="true">Houston at night &middot; International Space Station &middot; NASA</span>
 </section>
 
 <!-- STATEMENT -->
-<section class="sec" id="studio">
+<section class="sec after-fly" id="studio">
   <div class="wrap statement">
     <span class="label rv"><b>01</b>&nbsp; The studio</span>
     <p class="big rv" style="--d:.08s">Houston is the Space City, and its best small businesses should look the part. We are two medical students who design and build <em>websites for local spots</em>: fast, beautiful and yours to keep.</p>
@@ -151,7 +170,7 @@
       <p class="lede rv" style="--d:.12s">Choose a part to see where it lives on the page. The phone is a sample layout, not a real business.</p></div>
     </div>
     <div class="anatomy">
-      <ul class="alist rv" aria-label="Parts of a site we build" id="anatomyList"><li><button aria-pressed="true" data-key="call"><span class="n">01</span><h3>Tap to call</h3><p>Your number is one tap away. No zooming, no copying and pasting.</p></button></li><li><button aria-pressed="false" data-key="dir"><span class="n">02</span><h3>Directions that open</h3><p>One tap opens Google Maps with your address, ready to navigate.</p></button></li><li><button aria-pressed="false" data-key="menu"><span class="n">03</span><h3>A real menu</h3><p>Text, not a PDF. Grouped clearly, with prices only if you want them shown.</p></button></li><li><button aria-pressed="false" data-key="rev"><span class="n">04</span><h3>Honest reviews</h3><p>Real quotes from real customers, with the source. We never make them up.</p></button></li><li><button aria-pressed="false" data-key="hours"><span class="n">05</span><h3>Hours that are right</h3><p>Clear hours and parking notes, matched to your Google Business Profile.</p></button></li><li><button aria-pressed="false" data-key="find"><span class="n">06</span><h3>Easy to find</h3><p>Page titles, descriptions and structured data, so Google knows who you are and where you are.</p></button></li></ul>
+      <ul class="alist rv" aria-label="Parts of a site we build" id="anatomyList"><li><button aria-pressed="true" data-key="call"><span class="n">01</span><h3>Tap to call</h3><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><p>Your number is one tap away. No zooming, no copying and pasting.</p></button></li><li><button aria-pressed="false" data-key="dir"><span class="n">02</span><h3>Directions that open</h3><svg class="ic" aria-hidden="true"><use href="#i-dir"/></svg><p>One tap opens Google Maps with your address, ready to navigate.</p></button></li><li><button aria-pressed="false" data-key="menu"><span class="n">03</span><h3>A real menu</h3><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><p>Text, not a PDF. Grouped clearly, with prices only if you want them shown.</p></button></li><li><button aria-pressed="false" data-key="rev"><span class="n">04</span><h3>Honest reviews</h3><svg class="ic" aria-hidden="true"><use href="#i-rev"/></svg><p>Real quotes from real customers, with the source. We never make them up.</p></button></li><li><button aria-pressed="false" data-key="hours"><span class="n">05</span><h3>Hours that are right</h3><svg class="ic" aria-hidden="true"><use href="#i-hours"/></svg><p>Clear hours and parking notes, matched to your Google Business Profile.</p></button></li><li><button aria-pressed="false" data-key="find"><span class="n">06</span><h3>Easy to find</h3><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><p>Page titles, descriptions and structured data, so Google knows who you are and where you are.</p></button></li></ul>
       <div class="aphone rv"><div class="phone" id="anatPhone" data-on="call" role="img" aria-label="Illustration of a sample site layout. The highlighted part changes as you choose an item in the list."><div class="screen" aria-hidden="true">
             <div class="s-bar">yourspot.com &middot; Restaurant in the Heights, Houston TX</div>
             <div class="s-hero"><i></i><b></b><b></b></div>
@@ -310,7 +329,7 @@
       <span>&copy; 2026 Lonestar Web Studios &middot; Houston, Texas</span>
       <span><a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="mailto:lonestarwebstudios@gmail.com">lonestarwebstudios@gmail.com</a></span>
     </div>
-    <p class="credit">Photography courtesy of NASA, taken by International Space Station crew members and in the public domain: Houston at night (ISS038-E-015162), sunrise from orbit (ISS042-E-019343), the Texas Gulf Coast (ISS064-E-015994), Texas at night (ISS042-E-241898) and the Texas coast from orbit (ISS066-E-143995). Lonestar Web Studios is not affiliated with or endorsed by NASA.</p>
+    <p class="credit">Photography courtesy of NASA and in the public domain: Earth, Blue Marble 2012 (NASA Earth Observatory / NOAA, Suomi NPP satellite), and images taken by International Space Station crew members: sunrise from orbit (ISS042-E-019343), the Texas Gulf Coast (ISS064-E-015994), Texas at night (ISS042-E-241898) and the Texas coast from orbit (ISS066-E-143995). Lonestar Web Studios is not affiliated with or endorsed by NASA.</p>
   </div>
 </footer>
 <script src="script.js" defer></script>

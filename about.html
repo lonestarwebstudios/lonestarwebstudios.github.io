@@ -22,6 +22,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/texas-coast-orbit-1280.avif 1280w, assets/img/texas-coast-orbit-1800.avif 1800w, assets/img/texas-coast-orbit-2400.avif 2400w, assets/img/texas-coast-orbit-3840.avif 3840w" imagesizes="(max-width:700px) 150vw, 100vw" fetchpriority="high">
 <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -41,6 +42,13 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+  <symbol id="i-call" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4.5"/><path d="M21 37h6"/><path d="M38 14a9 9 0 0 1 0 12M42 10a15 15 0 0 1 0 20" /></symbol>
+  <symbol id="i-dir" viewBox="0 0 48 48"><path d="M24 43C14 31 9.5 24.5 9.5 18a14.5 14.5 0 0 1 29 0c0 6.500-4.500 13-14.500 25z"/><circle cx="24" cy="18" r="5.500"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 48 48"><path d="M13 5v13a4.500 4.500 0 0 0 4.500 4.500V43M9 5v11M17 5v11"/><path d="M33 5c-4.500 4-5.500 10.500-4.500 17.500H33V43M33 5v38"/></symbol>
+  <symbol id="i-rev" viewBox="0 0 48 48"><path d="M6 9h36v24H25l-9 9v-9H6z"/><path d="M14 17h20M14 24h12"/></symbol>
+  <symbol id="i-hours" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17.500"/><path d="M24 13v11.500l7.500 4.500"/></symbol>
+  <symbol id="i-find" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M30.500 30.500L43 43"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
 </svg>
@@ -145,7 +153,7 @@
       <span>&copy; 2026 Lonestar Web Studios &middot; Houston, Texas</span>
       <span><a href="about.html">About</a> &nbsp;&middot;&nbsp; <a href="mailto:lonestarwebstudios@gmail.com">lonestarwebstudios@gmail.com</a></span>
     </div>
-    <p class="credit">Photography courtesy of NASA, taken by International Space Station crew members and in the public domain: Houston at night (ISS038-E-015162), sunrise from orbit (ISS042-E-019343), the Texas Gulf Coast (ISS064-E-015994), Texas at night (ISS042-E-241898) and the Texas coast from orbit (ISS066-E-143995). Lonestar Web Studios is not affiliated with or endorsed by NASA.</p>
+    <p class="credit">Photography courtesy of NASA and in the public domain: Earth, Blue Marble 2012 (NASA Earth Observatory / NOAA, Suomi NPP satellite), and images taken by International Space Station crew members: sunrise from orbit (ISS042-E-019343), the Texas Gulf Coast (ISS064-E-015994), Texas at night (ISS042-E-241898) and the Texas coast from orbit (ISS066-E-143995). Lonestar Web Studios is not affiliated with or endorsed by NASA.</p>
   </div>
 </footer>
 <script src="script.js" defer></script>
