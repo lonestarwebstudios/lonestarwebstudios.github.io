@@ -417,3 +417,5 @@ form .btn{justify-content:center;margin-top:6px}
 @media (max-width:700px){.scroll-hint{display:none}.fly-hud{bottom:calc(46px + 26px)}}
 .alist button{grid-template-columns:56px 1fr 56px}
 .alist .ic{width:44px;height:44px;color:var(--mut)}
+.earth-img{-webkit-mask-image:radial-gradient(circle at 50% 49%,#000 45%,transparent 50%);mask-image:radial-gradient(circle at 50% 49%,#000 45%,transparent 50%)}
+.earth-img::before{display:none}
