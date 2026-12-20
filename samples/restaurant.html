@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ember &amp; Oak | Sample concept by Lonestar Web Studios</title>
+<style>
+@font-face{font-family:Fr;src:url(../assets/fonts/fraunces-var.woff2) format("woff2");font-weight:380 500;font-display:swap}
+@font-face{font-family:Fr;src:url(../assets/fonts/fraunces-italic-var.woff2) format("woff2");font-weight:380 500;font-style:italic;font-display:swap}
+@font-face{font-family:Sa;src:url(../assets/fonts/instrument-sans-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#110c09;--ink:#f2e8d8;--mut:#b7a893;--ember:#ee7b3a;--gold:#d8ae68}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Sa,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,5vw,64px)}
+.logo{font:italic 400 1.7rem Fr;letter-spacing:-.01em}.logo b{color:var(--ember);font-style:normal}
+nav ul{display:flex;gap:34px;list-style:none;padding:0;font-size:.92rem;color:var(--mut)}
+.pill{padding:.75em 1.4em;border-radius:99px;border:1px solid rgba(242,232,216,.35);font-weight:600;font-size:.9rem}
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:120px clamp(20px,5vw,64px) 80px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:-10%;top:10%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(238,123,58,.42),rgba(238,123,58,.08) 45%,transparent 68%);filter:blur(10px)}
+.k{font:600 11px/1 Sa;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:26px;display:block}
+h1{font:380 clamp(3rem,6.6vw,6.4rem)/.96 Fr;letter-spacing:-.03em}
+h1 i{color:var(--ember)}
+.hero p{color:var(--mut);max-width:30em;margin:26px 0 36px;font-size:1.08rem}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:1em 1.7em;border-radius:99px;font-weight:600;font-size:.95rem;background:var(--ember);color:#1a0e07}
+.btn.o{background:none;color:var(--ink);border:1px solid rgba(242,232,216,.35)}
+.plate{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.plate i{position:absolute;border-radius:50%;inset:0}
+.plate .a{background:radial-gradient(circle at 35% 30%,#3a2a1f,#16100c 70%);box-shadow:0 60px 120px -30px #000,0 0 0 1px rgba(216,174,104,.25) inset}
+.plate .b{inset:9%;background:conic-gradient(from 210deg,#6b3a1d,#b3622c,#e8984f,#8a4520,#6b3a1d);box-shadow:0 0 0 14px #1d140e,0 0 0 15px rgba(216,174,104,.3)}
+.plate .c{inset:24%;background:radial-gradient(circle at 40% 35%,#f7c27a,#d9733a 55%,#8e3a14);box-shadow:inset 0 -30px 60px rgba(0,0,0,.45)}
+.plate .d{inset:37%;background:radial-gradient(circle at 40% 30%,rgba(255,235,200,.9),rgba(255,200,130,.2) 60%,transparent 70%);mix-blend-mode:screen}
+.tag{position:absolute;right:2%;bottom:8%;background:rgba(17,12,9,.7);backdrop-filter:blur(10px);border:1px solid rgba(216,174,104,.35);border-radius:18px;padding:14px 18px;font-size:.85rem;color:var(--mut)}
+.tag b{display:block;font:400 1.3rem Fr;color:var(--ink)}
+section{padding:clamp(70px,9vw,120px) clamp(20px,5vw,64px)}
+h2{font:380 clamp(2.2rem,4.4vw,3.8rem)/1 Fr;letter-spacing:-.025em;margin-bottom:46px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px)}
+.menu h3{font:600 11px/1 Sa;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-bottom:16px;border-bottom:1px solid rgba(242,232,216,.16);margin-bottom:6px}
+.it{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid rgba(242,232,216,.08)}
+.it b{font:400 1.25rem Fr;display:block}.it span{color:var(--mut);font-size:.88rem}.it em{font:400 1.1rem Fr;font-style:normal;color:var(--gold)}
+.info{background:#1a120d;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.info h3{font:600 11px/1 Sa;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.info p{color:var(--mut)}.info .big{font:400 1.7rem/1.2 Fr;color:var(--ink)}
+footer{padding:28px clamp(20px,5vw,64px);color:var(--mut);font-size:.82rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.bar{display:none}
+@media(max-width:820px){
+ nav ul{display:none}.hero{grid-template-columns:1fr;padding-top:100px;gap:20px}.plate{width:78%;order:-1;margin-top:20px}
+ .menu,.info{grid-template-columns:1fr}
+ .bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:8px;z-index:9}
+ .bar a{flex:1;text-align:center;padding:14px 0;border-radius:99px;background:rgba(17,12,9,.82);backdrop-filter:blur(12px);border:1px solid rgba(242,232,216,.2);font-weight:600;font-size:.9rem}
+ .bar a:first-child{background:var(--ember);color:#1a0e07;border-color:var(--ember)}
+ .tag{display:none}
+}
+</style></head><body>
+<nav><a class="logo" href="#">Ember <b>&amp;</b> Oak</a><ul><li>Menu</li><li>Our story</li><li>Hours</li></ul><a class="pill" href="#">Reserve a table</a></nav>
+<header class="hero">
+ <div><span class="k">Wood-fired grill &middot; Sample concept</span>
+ <h1>Fire, smoke, and a <i>long table</i>.</h1>
+ <p>Oak-fired steaks, slow-cooked sides and a bar that stays open late. Come hungry, stay for the second round.</p>
+ <div class="row"><a class="btn" href="#">Call now</a><a class="btn o" href="#">Directions</a><a class="btn o" href="#">Order online</a></div></div>
+ <div class="plate" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="tag"><b>Open tonight</b>5 PM to late</div></div>
+</header>
+<section><h2>The menu</h2>
+ <div class="menu">
+  <div><h3>To start</h3>
+   <div class="it"><div><b>Smoked bone marrow</b><span>Pickled shallot, grilled sourdough</span></div><em>16</em></div>
+   <div class="it"><div><b>Charred octopus</b><span>Romesco, lemon, crisp potato</span></div><em>19</em></div>
+   <div class="it"><div><b>Burrata and peach</b><span>Basil oil, black pepper</span></div><em>14</em></div></div>
+  <div><h3>From the fire</h3>
+   <div class="it"><div><b>Oak-grilled ribeye</b><span>14 oz, bone butter, jus</span></div><em>52</em></div>
+   <div class="it"><div><b>Half chicken</b><span>Brined, smoked paprika, herbs</span></div><em>28</em></div>
+   <div class="it"><div><b>Whole branzino</b><span>Charred lemon, salsa verde</span></div><em>36</em></div></div>
+  <div><h3>On the side</h3>
+   <div class="it"><div><b>Duck-fat potatoes</b><span>Rosemary, flaky salt</span></div><em>10</em></div>
+   <div class="it"><div><b>Charred broccolini</b><span>Chili, garlic, parmesan</span></div><em>11</em></div>
+   <div class="it"><div><b>Skillet cornbread</b><span>Honey butter</span></div><em>8</em></div></div>
+ </div></section>
+<section class="info">
+ <div><h3>Hours</h3><p class="big">Tue to Thu<br>5 PM to 10 PM</p><p style="margin-top:14px">Fri and Sat until midnight</p></div>
+ <div><h3>Find us</h3><p class="big">123 Sample Street<br>Houston, TX</p><p style="margin-top:14px">Valet and street parking nearby</p></div>
+ <div><h3>Reservations</h3><p class="big">(555) 010-0100</p><p style="margin-top:14px">Walk-ins welcome at the bar</p></div>
+</section>
+<footer><span>&copy; Ember &amp; Oak</span><span>Sample concept for a fictional business, designed by Lonestar Web Studios.</span></footer>
+<div class="bar"><a href="#">Call</a><a href="#">Directions</a><a href="#">Reserve</a></div>
+</body></html>

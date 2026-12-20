@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lonestarwebstudios.github.io/sitemap.xml

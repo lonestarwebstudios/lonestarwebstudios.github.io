@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Maison Verve Hair Studio | Sample concept by Lonestar Web Studios</title>
+<style>
+@font-face{font-family:Mo;src:url(../assets/fonts/montserrat-var.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Fr;src:url(../assets/fonts/fraunces-italic-var.woff2) format("woff2");font-weight:380 500;font-style:italic;font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--bg:#f7eee9;--ink:#2b2226;--mut:#7d6b6e;--rose:#b4745c;--blush:#ecd3c8}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Mo,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(20px,5vw,64px)}
+.logo{font:500 .95rem Mo;letter-spacing:.34em;text-transform:uppercase}
+nav ul{display:flex;gap:34px;list-style:none;padding:0;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.pill{padding:.95em 1.7em;border:1px solid var(--ink);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center;padding:20px clamp(20px,5vw,64px) 90px;min-height:calc(100vh - 90px)}
+.k{font:500 11px/1 Mo;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:28px}
+h1{font:300 clamp(2.8rem,5.8vw,5.4rem)/1.02 Mo;letter-spacing:-.035em}
+h1 i{font:italic 400 1em Fr;color:var(--rose);letter-spacing:-.02em}
+.hero p{color:var(--mut);max-width:28em;margin:26px 0 38px}
+.btn{display:inline-block;padding:1.05em 2em;background:var(--ink);color:var(--bg);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink);margin-left:10px}
+.arches{position:relative;height:min(70vh,600px);display:flex;gap:14px;align-items:flex-end;justify-content:center}
+.arches i{display:block;flex:1;border-radius:999px 999px 0 0}
+.arches i:nth-child(1){height:72%;background:linear-gradient(180deg,#e7c3b3,#f1dcd1)}
+.arches i:nth-child(2){height:100%;background:linear-gradient(180deg,#c58a70,#e2b9a5 70%,#efd5c7);position:relative}
+.arches i:nth-child(2)::after{content:"";position:absolute;left:50%;top:14%;width:46%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3ea,#f6dccb 60%,#e9c0ab);box-shadow:0 20px 40px -14px rgba(120,70,50,.5)}
+.arches i:nth-child(3){height:58%;background:linear-gradient(180deg,#d8a994,#ecd0c3)}
+section{padding:clamp(70px,9vw,120px) clamp(20px,5vw,64px)}
+h2{font:300 clamp(2rem,4vw,3.3rem)/1.05 Mo;letter-spacing:-.03em;margin-bottom:48px}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,6vw,90px)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid rgba(43,34,38,.14)}
+.row b{font-weight:500;font-size:1.02rem;display:block}.row span{color:var(--mut);font-size:.86rem}.row em{font:italic 400 1.3rem Fr;color:var(--rose);font-style:italic}
+.dark{background:var(--ink);color:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.dark h2{margin:0}.dark p{color:#cbbabc}
+footer{padding:26px clamp(20px,5vw,64px);color:var(--mut);font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.bar{display:none}
+@media(max-width:820px){
+ nav ul{display:none}.hero{grid-template-columns:1fr;padding-top:10px;gap:20px}.arches{height:260px;order:-1}.sv,.dark{grid-template-columns:1fr}
+ .btn.o{margin:10px 0 0}
+ .bar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;gap:8px}
+ .bar a{flex:1;text-align:center;padding:15px 0;background:rgba(247,238,233,.92);backdrop-filter:blur(10px);border:1px solid rgba(43,34,38,.2);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+ .bar a:first-child{background:var(--ink);color:var(--bg)}
+}
+</style></head><body>
+<nav><a class="logo" href="#">Maison Verve</a><ul><li>Services</li><li>Stylists</li><li>Visit</li></ul><a class="pill" href="#">Book now</a></nav>
+<header class="hero">
+ <div><span class="k">Hair studio &middot; Sample concept</span>
+ <h1>Hair that feels like <i>you</i>, only better.</h1>
+ <p>Cuts, color and finishing by appointment in a calm, light-filled studio. Book online in under a minute.</p>
+ <a class="btn" href="#">Book an appointment</a><a class="btn o" href="#">Call the studio</a></div>
+ <div class="arches" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+<section><h2>Services</h2>
+ <div class="sv">
+  <div><div class="row"><div><b>Signature cut</b><span>Consultation, cut and style</span></div><em>from 75</em></div>
+   <div class="row"><div><b>Blowout</b><span>Wash and finish</span></div><em>from 50</em></div>
+   <div class="row"><div><b>Gloss treatment</b><span>Shine and tone refresh</span></div><em>from 60</em></div></div>
+  <div><div class="row"><div><b>Full color</b><span>Single-process, root to end</span></div><em>from 120</em></div>
+   <div class="row"><div><b>Balayage</b><span>Hand-painted, lived-in dimension</span></div><em>from 210</em></div>
+   <div class="row"><div><b>Bridal and events</b><span>Trial included</span></div><em>quoted</em></div></div>
+ </div></section>
+<section class="dark">
+ <div><h2>Visit the studio.</h2><p>Tuesday to Saturday, 9 AM to 6 PM. Street parking and a lot behind the building.</p></div>
+ <div><p style="font:300 1.5rem/1.4 Mo;color:var(--bg)">123 Sample Street<br>Houston, TX<br>(555) 010-0300</p></div>
+</section>
+<footer><span>&copy; Maison Verve</span><span>Sample concept for a fictional business, designed by Lonestar Web Studios.</span></footer>
+<div class="bar"><a href="#">Call</a><a href="#">Directions</a><a href="#">Book</a></div>
+</body></html>
