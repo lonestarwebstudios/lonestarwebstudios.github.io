@@ -187,6 +187,7 @@
       gl.uniform1i(fl.u.uTex, 0);
       fl.gl = gl; sizeCanvas();
       gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+      fl.static.style.opacity = ''; fl.static.style.transform = '';   // let the stylesheet fade the flat image out
       hero.classList.add('gl');
       frame();
     };
