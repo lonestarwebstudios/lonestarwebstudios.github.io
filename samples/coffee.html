@@ -1,31 +1,269 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Common Grounds | Sample site by Lonestar Web Studios</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/grounds.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:A;src:url(../assets/fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Grounds;src:url(../assets/fonts/grounds.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Grounds Fallback";src:local("Arial");size-adjust:98.0%;ascent-override:95.9%;descent-override:26.5%;line-gap-override:0%}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#7fa3b5;--ink:#22120a;--s:clamp(18px,3.2vw,48px)}
-body{background:#fff;color:var(--ink);font:420 1.125rem/1.45 A,Arial,sans-serif}
-a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}img{display:block}
-.top{display:flex;flex-direction:column;justify-content:space-between;min-height:min(100vh,860px);padding:24px var(--s) 34px;color:#fff;background:#365b75;position:relative}
-.top::before{content:"";position:absolute;inset:0 0 0 auto;width:60%;background:url(coffee-cup.webp) 50% 50%/cover}
-.top>*{position:relative}
-.top header{width:36%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;font-weight:620;font-size:1.1875rem}
-.top nav{display:flex;gap:26px}
-h1{font-weight:720;font-stretch:112%;font-size:clamp(3.4rem,8.2vw,7.6rem);line-height:.94;letter-spacing:-.04em;max-width:4.6em}
-.now{width:34%;display:flex;flex-direction:column;gap:8px;font-size:clamp(1.15rem,1.5vw,1.4rem);font-weight:560}
-.now a{font-size:clamp(1.6rem,2.6vw,2.5rem);font-weight:720;letter-spacing:-.02em}
-main{display:grid;grid-template-columns:5fr 4fr;gap:50px 7vw;padding:clamp(40px,5.4vw,88px) var(--s)}
-h2{font-weight:700;font-stretch:108%;font-size:clamp(1.8rem,2.8vw,2.6rem);letter-spacing:-.025em;line-height:1.1;margin-bottom:16px}
-table{width:100%;border-collapse:collapse;font-size:1.1875rem}td{padding:9px 0;vertical-align:baseline}td:last-child{text-align:right;font-variant-numeric:tabular-nums}td small{font-size:1rem;color:#6d5a4f;padding-left:.7em}
-main p+p{margin-top:1em}
-footer{padding:20px var(--s) 28px;font-size:1rem;color:#6d5a4f}
-@media(max-width:760px){.top{min-height:0;padding:20px var(--s) 0;gap:26px}.top::before{position:static;order:4;width:auto;height:88vw;margin:6px calc(var(--s)*-1) 0}.now{width:auto}.top header{width:auto}main{grid-template-columns:1fr}td small{display:block;padding:0}}
-</style></head><body>
-<div class="top"><header><span>Common Grounds Coffee</span><nav><a href="#menu">Menu</a><a href="#visit">Find us</a></nav></header>
-<h1>Coffee until six</h1>
-<p class="now"><a href="#menu">Order ahead</a><span>Ready in about ten minutes. Open today from 6&nbsp;am.</span></p></div>
-<main><section id="menu"><h2>What we make</h2><table><tr><td>Drip, refills free</td><td>3.00</td></tr><tr><td>Cortado</td><td>4.25</td></tr><tr><td>Latte<small>whole, oat or almond</small></td><td>5.00</td></tr><tr><td>Brown sugar oat latte</td><td>5.75</td></tr><tr><td>Cold brew<small>steeped 18 hours</small></td><td>4.75</td></tr><tr><td>Cardamom bun<small>gone by ten most days</small></td><td>4.50</td></tr><tr><td>Egg and cheese biscuit</td><td>6.50</td></tr></table></section>
-<section id="visit"><h2>Where we are</h2><p>123 Sample Street, Houston. Park in the back lot, not in front of the laundromat.</p><p>Every day, 6 am to 6 pm<br>(555) 010-0200</p><p>There is Wi-Fi and there are outlets along the north wall. Dogs are fine on the patio.</p></section></main>
+:root{--table:#1b4153;--ink:#0f2733;--soft:#48606c;--crema:#eaa663;--s:clamp(18px,3.2vw,48px);--big:clamp(3.4rem,min(8.2vw,15vh),7.6rem)}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:400 1.125rem/1.45 Grounds,"Grounds Fallback",Arial,sans-serif}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+ul{list-style:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the two opening screens share one layout, so nothing jumps between them */
+.stage{background:#24404f;color:#fff}
+.first,.last{display:grid;grid-template-rows:auto 1fr auto;padding:14px var(--s) 26px}
+.top{display:flex;gap:44px;white-space:nowrap;font-weight:560;font-size:1.1875rem}
+.top nav{display:flex;gap:26px}.top a,.top span{display:block;padding:11px 0;text-decoration:none}.top a{min-width:44px}
+.mid{align-self:center;padding-bottom:3vh}
+h1,.clock{font-weight:680;font-size:var(--big);letter-spacing:-.035em;line-height:.92}
+h1{max-width:4.6em}
+.clock{line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}.clock small{font-size:.4em;letter-spacing:-.01em;padding-left:.2em}
+.line{margin-top:12px;width:min(33vw,460px);min-height:2.5em;font-size:clamp(1.25rem,1.8vw,1.65rem);line-height:1.25;font-weight:500;text-wrap:balance}
+.go{display:inline-block;font-weight:680;font-size:clamp(1.9rem,3vw,2.9rem);letter-spacing:-.02em;line-height:1.2;text-decoration-color:var(--crema);text-decoration-thickness:4px}
+
+.help,.hours{margin-top:8px;height:48px;display:flex;align-items:center;font-size:1.25rem}
+.hours{gap:12px;margin-left:-8px}
+.hours button{min-width:44px;height:48px;padding:0 8px;font-weight:560;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.hours button[aria-pressed=true]{text-decoration-color:var(--crema);text-decoration-thickness:4px}
+
+/* while it plays, the second screen's header and Order ahead take over from the first's in the same spot; the script brings in the rest */
+.playing .first .top,.playing .first .go,.playing .hours{visibility:hidden}
+.playing .clock,.playing .line,.playing .hours{opacity:0}
+html:not(.playing) .first h1,html:not(.playing) .help{transition:opacity .22s}
+
+h2{font-weight:680;font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.05;letter-spacing:-.025em}
+.shop{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr)}
+.menu{padding:clamp(34px,4.4vw,68px) clamp(28px,4.6vw,76px) clamp(40px,5vw,80px) var(--s)}
+.menu ul{margin-top:20px}
+.menu li{display:grid;grid-template-columns:minmax(0,1fr) auto 124px;column-gap:20px;align-items:center;padding:7px 0;min-height:62px}
+.menu b{display:block;font-weight:560;font-size:clamp(1.25rem,1.75vw,1.6rem);line-height:1.15;letter-spacing:-.01em}
+.menu i{display:block;font-style:normal;font-size:1rem;line-height:1.3;color:var(--soft);margin-top:2px}
+.price{font-size:clamp(1.1875rem,1.5vw,1.4rem);font-variant-numeric:tabular-nums}
+.qty{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-size:1.25rem;font-weight:560;font-variant-numeric:tabular-nums}
+.qty button{height:44px}
+.qty .plus,.qty .less{font-size:1.75rem;line-height:1}.qty .plus{text-align:right;padding-right:4px}
+.qty.none{display:block;text-align:right}.qty.none .plus{font-size:1.25rem;width:auto;padding:0 0 0 20px;text-decoration:underline;text-decoration-color:#d9822f;text-decoration-thickness:3px;text-underline-offset:.25em}
+
+.out b,.out .price{color:var(--soft)}
+.milks{grid-column:1/-1}
+.milks fieldset{border:0;display:flex;flex-wrap:wrap;align-items:center;column-gap:24px}
+.milks legend{float:left;font-weight:560;min-width:4.6em;line-height:44px;padding:0}
+.milks .many legend{min-width:5.6em}
+.milks label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.milks input{width:20px;height:20px;accent-color:var(--table);margin:0}
+.err{text-wrap:balance;font-weight:560;color:#a3230f;margin-top:12px}
+
+.yours{background:var(--crema)}
+.pad{position:sticky;top:0;padding:clamp(34px,4.4vw,68px) var(--s) 40px clamp(28px,3.4vw,54px)}
+.lines{margin-top:20px;font-size:1.25rem;line-height:1.3}
+.lines li{display:flex;justify-content:space-between;gap:20px;padding:5px 0}.lines span+span,.total output{font-variant-numeric:tabular-nums}
+.when{margin-top:26px}
+.when label{display:block;font-weight:560}
+.when select{display:block;width:100%;height:52px;margin-top:2px;padding:0 30px 0 0;border:0;border-bottom:3px solid var(--ink);border-radius:0;-webkit-appearance:none;appearance:none;font-size:1.25rem;text-overflow:ellipsis;cursor:pointer;
+ background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 9px center/9px 9px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) right 0 center/9px 9px no-repeat}
+.when option,.when optgroup{color:#111;background:#fff}
+.yours .err{color:#7a1206}
+.note{margin-top:10px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px;font-weight:680;font-size:clamp(2rem,3.4vw,3.1rem);letter-spacing:-.025em;line-height:1.1}
+.bar{--l:clamp(28px,3.4vw,54px);display:block;width:calc(100% + var(--l) + var(--s));min-height:76px;margin:22px calc(-1*var(--s)) 0 calc(-1*var(--l));padding:0 var(--s) 0 var(--l);border-radius:0;background:var(--ink);color:#fff;font-weight:680;font-size:1.5rem;letter-spacing:-.01em;text-align:left}
+
+.placed h2{outline:0}
+.placed h2 span{display:block;font-size:var(--big);letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.sample{margin-top:22px;font-weight:560;font-size:1.375rem;line-height:1.25;text-wrap:balance}
+.after{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:8px}
+.after button{min-height:48px;font-weight:560;font-size:1.25rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.placed img{display:block;width:calc(100% + var(--s) + clamp(28px,3.4vw,54px));margin:22px calc(-1*var(--s)) -40px calc(-1*clamp(28px,3.4vw,54px));height:clamp(200px,34vh,340px);object-fit:cover;object-position:50% 42%}
+
+.see{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:0 var(--s) env(safe-area-inset-bottom);background:var(--ink);color:#fff;font-weight:680;font-size:1.375rem;text-decoration:none;visibility:hidden}
+.see.on{visibility:visible}.see span:first-child{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}.see span+span{font-variant-numeric:tabular-nums}
+
+.visit{display:grid;grid-template-columns:1.45fr minmax(360px,1fr);background:var(--table);color:#fff}
+.visit img{display:block;width:100%;height:100%;min-height:clamp(420px,42vw,680px);object-fit:cover}
+.visit div{padding:clamp(34px,4.4vw,68px) var(--s) clamp(34px,4.4vw,68px) clamp(28px,3.4vw,54px);align-self:center}
+.visit p{margin-top:18px;max-width:28em}.visit .addr{font-size:clamp(1.3rem,1.8vw,1.6rem);line-height:1.3;font-weight:500}
+.visit a{display:inline-block;padding:9px 0}
+footer{padding:20px var(--s) 26px;font-size:1rem;color:var(--soft)}
+.yours .bar:focus-visible{outline:3px solid #fff;outline-offset:-8px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+@media(hover:hover){.top a:hover{text-decoration:underline}.go:hover{color:var(--crema)}.hours button:hover{text-decoration-color:var(--crema);text-decoration-thickness:3px}.menu button:hover{color:#8f4a0c}.bar:hover{background:#1f5269}}
+@media(min-width:861px){.see{display:none}}
+@media(max-width:860px){
+ .shop,.visit{grid-template-columns:minmax(0,1fr)}
+ .menu{padding:28px var(--s) 26px}.menu ul{margin-top:10px}
+ .menu li{grid-template-columns:minmax(0,1fr) auto 112px;column-gap:12px;min-height:60px}
+ .milks fieldset{column-gap:14px}.milks label{gap:7px}.milks legend{min-width:3em}.milks .many legend{width:100%;line-height:1.3;padding-top:8px}
+ .pad{position:static;padding:30px var(--s) 34px}.visit div{padding:30px var(--s) 34px}
+ .visit img{min-height:0;height:auto;aspect-ratio:3/2}
+ .placed img{display:none}
+ .bar{--l:var(--s);min-height:68px;margin-bottom:-34px}
+}
+/* phone picture: text in the top third, the action as a bar along the bottom */
+@media(max-aspect-ratio:4/5){
+ .stage{--big:clamp(2.9rem,min(16.4vw,8.4vh),6.4rem)}
+ .first,.last{grid-template:auto auto 1fr/minmax(0,1fr);padding:6px var(--s) 0}
+ .top{justify-content:space-between;gap:16px;font-size:1.0625rem}.top nav{gap:18px}
+ .mid{align-self:start;padding:6px 0 0}
+ .line{width:auto;margin-top:2px;font-size:1.25rem}
+ .low{display:contents}
+ .help{display:block;height:auto;margin-top:10px;max-width:min(72vw,20em);line-height:1.3;text-wrap:balance;grid-area:3/1;align-self:start}
+ .hours{grid-area:3/1;align-self:start;margin-top:2px;justify-content:space-between;max-width:420px}
+ .go{grid-area:3/1;align-self:end;margin:0 calc(-1*var(--s));padding:0 var(--s);height:66px;line-height:66px;background:var(--crema);color:var(--ink);font-size:1.625rem;text-decoration-color:var(--ink);text-decoration-thickness:3px}
+ .go:hover{color:var(--ink)}.go:focus-visible{outline-offset:-6px}
+}
+</style><link rel="stylesheet" href="scrub.css"></head><body>
+<section class="stage" data-seq="grounds" data-seconds="3.6" data-words="own" aria-label="Milk poured into a coffee on the patio, then the same table through the day">
+<picture class="one"><source media="(max-aspect-ratio: 4/5)" srcset="frames/grounds-p/first.webp"><img src="frames/grounds/first.webp" alt="A cup of coffee on a blue patio table, a milk pitcher about to pour, a cardamom bun behind it" fetchpriority="high"></picture>
+<canvas aria-hidden="true"></canvas>
+<picture class="two"><source media="(max-aspect-ratio: 4/5)" srcset="frames/grounds-p/last.webp"><img src="frames/grounds/last.webp" alt="The finished latte from above with a tulip in the milk, next to a cardamom bun" fetchpriority="low"></picture>
+<div class="first">
+<header class="top"><span>Common Grounds Coffee</span><nav aria-label="Page"><a href="#order">Menu</a><a href="#visit">Find us</a></nav></header>
+<div class="mid"><h1>Coffee until six</h1></div>
+<div class="low"><a class="go" href="#order">Order ahead</a><p class="help">Ready in about ten minutes.</p></div>
+</div>
+<div class="last">
+<div class="top"><span>Common Grounds Coffee</span><nav aria-label="Page, second screen"><a href="#order">Menu</a><a href="#visit">Find us</a></nav></div>
+<div class="mid"><div class="clock">7:00<small>am</small></div><p class="line" aria-live="polite">Cardamom buns came out of the oven at six.</p></div>
+<div class="low"><a class="go" href="#order">Order ahead</a><div class="hours" role="group" aria-label="See the table at another hour"><button type="button" aria-pressed="true">7 am</button><button type="button" aria-pressed="false" aria-label="9 am">9</button><button type="button" aria-pressed="false">Noon</button><button type="button" aria-pressed="false" aria-label="3 pm">3</button><button type="button" aria-pressed="false">6 pm</button></div></div>
+</div>
+</section>
+<main>
+<section class="shop" id="order" aria-label="Menu and order">
+<div class="menu"><h2>What we make</h2><p class="err" id="empty" hidden>Your order is empty. Add something here first.</p>
+<ul>
+<li data-one="drip coffee"><div><b>Drip</b><i>refills are free</i></div><span class="price">3.00</span></li>
+<li data-one="cortado" data-milk><div><b>Cortado</b><i>whole, oat or almond</i></div><span class="price">4.25</span></li>
+<li data-one="latte" data-milk><div><b>Latte</b><i>whole, oat or almond</i></div><span class="price">5.00</span></li>
+<li data-one="brown sugar oat latte"><div><b>Brown sugar oat latte</b></div><span class="price">5.75</span></li>
+<li data-one="cold brew"><div><b>Cold brew</b><i>steeped 18 hours</i></div><span class="price">4.75</span></li>
+<li data-one="cardamom bun" data-bun><div><b>Cardamom bun</b><i>gone by ten most days</i></div><span class="price">4.50</span></li>
+<li data-one="egg and cheese biscuit"><div><b>Egg and cheese biscuit</b></div><span class="price">6.50</span></li>
+</ul></div>
+<div class="yours" id="yours"><div class="pad">
+<form novalidate hidden><h2 id="yh" tabindex="-1" style="outline:0">Your order</h2>
+<p class="note" id="bunoff" role="status" hidden>The buns sold out at ten, so yours came off the order.</p>
+<ul class="lines"></ul>
+<div class="when"><label for="time">Pickup time</label><select id="time" aria-describedby="timeerr day"></select><p class="err" id="timeerr" hidden></p><p class="note" id="day" hidden></p></div>
+<p class="total"><span>Total</span><output>0.00</output></p>
+<p class="note">You pay at the counter.</p><button class="bar">Place order</button></form>
+<div class="placed" hidden><h2 tabindex="-1"></h2><ul class="lines"></ul><p class="total"><span>Total</span><output></output></p>
+<p class="sample">This is a sample. Nothing was ordered.</p><div class="after"><button type="button" id="change">Change the order</button><button type="button" id="over">Start over</button></div>
+<img width="1600" height="1600" alt="" hidden></div>
+<noscript><h2>Order by phone</h2><p class="note">(555) 010-0200</p></noscript>
+</div></div>
+<a class="see" href="#yours"><span>See your order</span><span></span></a>
+<p class="sr" role="status" id="say"></p>
+</section>
+<section class="visit" id="visit"><img src="stills/grounds-bun.webp" width="1600" height="1067" loading="lazy" alt="A cardamom bun with pearl sugar on a white plate" onerror="this.style.visibility='hidden'">
+<div><h2>Where we are</h2><p class="addr">123 Sample Street, Houston<br>Every day, 6 am to 6 pm<br><a href="tel:+15550100200">(555) 010-0200</a></p>
+<p>Park in the back lot, not in front of the laundromat.</p><p>There is Wi-Fi and there are outlets along the north wall. Dogs are fine on the patio.</p></div></section>
+</main>
 <footer>Common Grounds is a made-up coffee shop. Sample site by Lonestar Web Studios.</footer>
+<script src="scrub.js"></script>
+<script>
+(function(){
+var $=function(s,e){return(e||document).querySelector(s)},all=function(s,e){return[].slice.call((e||document).querySelectorAll(s))};
+
+/* The day on screen two. Even frame numbers, so the phone set has them too; the last bite of the bun is frame 14, ten o'clock. */
+var AT=[0,10,22,34,47],HR=[7,9,12,15,18],LINE=['Cardamom buns came out of the oven at six.','Most days the buns are gone by ten.','Today\u2019s cold brew has been steeping for 18 hours.','Dogs are fine on the patio.','That is it for today. We open again at six.'];
+var clock=$('.clock'),line=$('.line'),btn=all('.hours button'),drew=0;
+function face(h,by){by=by||5;var m=Math.round(h*60/by)*by,hh=m/60|0;clock.innerHTML=((hh+11)%12+1)+':'+String(m%60).padStart(2,'0')+'<small>'+(hh<12?'am':'pm')+'</small>'}
+var day=Opening.loop('grounds-day',{count:48,phoneStep:2,draw:function(p){var f=p*47,i=0;if(over&&document.documentElement.classList.contains('still')&&Math.abs(f-AT[here])>1)return;drew++;while(i<3&&f>AT[i+1])i++;face(HR[i]+(HR[i+1]-HR[i])*(f-AT[i])/(AT[i+1]-AT[i]))}});
+var over=false,here=0,late;
+/* The words come on with the pour: the headline hands over to a clock that runs from 6 to 7, then the line, then the hour links. p is 0 to 1 over 3.6 s. */
+var head=[$('h1'),$('.help')],hours=$('.hours'),ran=false;
+function ramp(a,b,p){p=Math.max(0,Math.min(1,(p-a)/(b-a)));return p*p*(3-2*p)}
+window.SCENE=function(p){
+ if(!document.documentElement.classList.contains('playing')){if(ran){ran=false;head.concat(clock,line,hours).forEach(function(e){e.removeAttribute('style')});face(HR[0])}return}
+ ran=true;var h=ramp(.58,.66,p);head.forEach(function(e){e.style.opacity=1-ramp(.1,.18,p)});
+ clock.style.opacity=ramp(.17,.23,p);line.style.opacity=ramp(.32,.385,p);hours.style.opacity=h;hours.style.visibility=h>.3?'visible':'hidden';
+ face(6+ramp(.2,.97,p),1)};
+Opening.onDone(function(){over=true;
+ /* fetch the day once the visitor has rested on screen two for a moment */
+ if(!('IntersectionObserver' in window))return;
+ var t,io=new IntersectionObserver(function(e){clearTimeout(t);if(e[e.length-1].isIntersecting)t=setTimeout(function(){io.disconnect();(window.requestIdleCallback||setTimeout)(function(){day.load()})},900)},{threshold:1});io.observe($('.hours'));
+});
+btn.forEach(function(b,i){b.onclick=function(){
+ if(!over)return;btn.forEach(function(x){x.setAttribute('aria-pressed',x===b)});line.textContent=LINE[i];
+ var n=drew;clearTimeout(late);late=setTimeout(function(){if(n===drew)face(HR[i])},6000);          /* the picture never came: at least the clock is right */
+ day.goTo(AT[i]/47,700+220*Math.abs(i-here));here=i}});
+
+/* Ordering. Minutes since midnight throughout. ?now=2026-12-31T17:55 sets the clock for testing. */
+var OPEN=360,CLOSE=1080,FIRST=OPEN+10,LAST=CLOSE-5,TEN=600,MAX=10,MILK=['whole','oat','almond'];
+var test=Date.parse(new URLSearchParams(location.search).get('now')||''),shift=isNaN(test)?0:test-Date.now();
+function now(){return new Date(Date.now()+shift)}
+function hm(m){return((m/60+11|0)%12+1)+':'+String(m%60).padStart(2,'0')+(m<720?' am':' pm')}
+function money(c){return(c/100).toFixed(2)}
+function plan(){var d=now(),m=d.getHours()*60+d.getMinutes()+(d.getSeconds()?1:0),soon=Math.max(FIRST,Math.ceil((m+10)/5)*5),next=soon>LAST;
+ var on=new Date(d);if(next)on.setDate(on.getDate()+1);
+ return{m:m,next:next,shut:m>=CLOSE,from:next?FIRST:soon,to:next?715:LAST,date:on.toDateString(),long:on.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),bun:next||m<TEN}}
+var form=$('form'),fin=$('.placed'),sel=$('#time'),terr=$('#timeerr'),empty=$('#empty'),see=$('.see'),shown='',P;
+var items=all('.menu li').map(function(li){
+ var it={li:li,one:li.dataset.one,cents:Math.round(+$('.price',li).textContent*100),milk:'milk' in li.dataset,bun:'bun' in li.dataset,cups:[]},q=document.createElement('div');
+ q.className='qty none';q.innerHTML='<button type="button" class="less" hidden>\u2212</button><span hidden></span><button type="button" class="plus"></button>';li.appendChild(q);
+ it.q=q;it.less=q.children[0];it.n=q.children[1];it.plus=q.children[2];it.less.setAttribute('aria-label','One less '+it.one);
+ it.note=$('i',li);it.usual=it.note&&it.note.textContent;
+ if(it.milk){it.box=document.createElement('div');it.box.className='milks';li.appendChild(it.box)}
+ it.plus.onclick=function(){if(it.cups.length>=MAX)return say('Ten is the most for one order. Call us for more.');it.cups.push(it.cups[it.cups.length-1]||'whole');empty.hidden=true;paint(it);tell(it)};
+ it.less.onclick=function(){it.cups.pop();paint(it);if(!it.cups.length)it.plus.focus();tell(it)};
+ return it});
+function say(t){$('#say').textContent=t}
+function count(){return items.reduce(function(a,i){return a+i.cups.length},0)}
+function sum(){return items.reduce(function(a,i){return a+i.cups.length*i.cents},0)}
+function tell(it){var c=it.cups.length;say((c?c+' '+it.one+(c>1?'s':''):'No '+it.one)+' in your order. Total '+money(sum())+'.')}
+function paint(it){
+ var c=it.cups.length,open=!it.bun||P.bun;it.q.classList.toggle('none',!c);it.less.hidden=it.n.hidden=!c;it.n.textContent=c;it.plus.textContent=c?'+':'Add';it.plus.hidden=!open;
+ it.plus.setAttribute('aria-label',c?'One more '+it.one:'Add '+(/^[aeiou]/.test(it.one)?'an ':'a ')+it.one);
+ if(it.bun){it.li.classList.toggle('out',!open);it.note.textContent=open?it.usual:'sold out, back at 6 am'}
+ if(it.milk){it.note.hidden=c>0;
+  while(it.box.children.length>c)it.box.lastChild.remove();
+  while(it.box.children.length<c)(function(k){var f=document.createElement('fieldset');f.innerHTML='<legend></legend>'+MILK.map(function(m){return'<label><input type="radio" name="'+it.one+k+'" value="'+m+'"'+(it.cups[k]===m?' checked':'')+'>'+m[0].toUpperCase()+m.slice(1)+'</label>'}).join('');
+   f.onchange=function(e){it.cups[k]=e.target.value;lines()};it.box.appendChild(f)})(it.box.children.length);
+  all('legend',it.box).forEach(function(l,k){l.parentNode.className=c>1?'many':'';l.innerHTML=c>1?it.one[0].toUpperCase()+it.one.slice(1)+' '+(k+1)+'<span class="sr"> milk</span>':'Milk'})}
+ lines()}
+function rows(){var r=[];items.forEach(function(it){(it.milk?MILK:[0]).forEach(function(m){var c=it.cups.filter(function(x){return!m||x===m}).length;if(c)r.push([c+' '+it.one+(c>1?'s':'')+(m?', '+m+' milk':''),money(c*it.cents)])})});return r}
+function list(ul){ul.textContent='';rows().forEach(function(r){var li=document.createElement('li');r.forEach(function(t){var s=document.createElement('span');s.textContent=t;li.appendChild(s)});ul.appendChild(li)})}
+function lines(){var n=count(),ul=$('.lines',form);edit();list(ul);if(!n)ul.innerHTML='<li>Nothing yet. Add something from the menu.</li>';$('output',form).textContent=money(sum());see.lastChild.textContent=money(sum());bar()}
+function edit(){form.hidden=false;fin.hidden=true}
+
+/* times: rebuilt whenever the clock makes the list different */
+function clockwork(){
+ P=plan();$('.help').textContent=P.next?(P.shut?'Closed now. ':'Closing soon. ')+'Order for tomorrow from 6:10 am.':P.m<OPEN?'The first pickup today is 6:10 am.':'Ready at '+hm(P.from)+' if you order now.';
+ var bun=items.filter(function(i){return i.bun})[0];if(!P.bun&&bun.cups.length){bun.cups=[];$('#bunoff').hidden=false}
+ var key=P.date+P.from+P.bun;if(key===shown)return;var had=sel.value,day=shown.slice(0,P.date.length),first=!shown;shown=key;
+ $('.when label').textContent=P.next?'Pick up tomorrow morning':'Pick up today';
+ var h='<option value="asap">'+(P.m<OPEN||P.next?'First pickup, ':'As soon as possible, ')+hm(P.from)+'</option>',g=-1;
+ for(var t=P.from;t<=P.to;t+=5){if((t/60|0)!==g){if(g>=0)h+='</optgroup>';g=t/60|0;h+='<optgroup label="'+((g+11)%12+1)+(g<12?' am':' pm')+'">'}h+='<option value="'+t+'">'+hm(t)+'</option>'}
+ sel.innerHTML=h+'</optgroup>';
+ if(!first&&had&&had!=='asap'){var keep=day===P.date&&+had>=P.from;sel.value=keep?had:'asap';if(!keep&&fin.hidden){terr.textContent=hm(+had)+' is too soon now. Pick a new time.';terr.hidden=false}}
+ $('#day').hidden=!P.next;$('#day').textContent=P.next?(P.shut?'We are closed now. ':'We close at six, so it is too late to order for today. ')+'This is for '+P.long+'.':'';
+ if(fin.hidden)items.forEach(function(i){paint(i)})}
+sel.onchange=function(){terr.hidden=true;sel.removeAttribute('aria-invalid')};
+form.onsubmit=function(e){e.preventDefault();var before=!$('#bunoff').hidden;clockwork();
+ if(!before&&!$('#bunoff').hidden)return $('#yh').focus();
+ if(!count()){empty.hidden=false;var b=items[0].plus;b.setAttribute('aria-describedby','empty');b.focus();return}
+ if(!terr.hidden){sel.setAttribute('aria-invalid','true');sel.focus();return}
+ var t=sel.value==='asap'?P.from:+sel.value,h=$('h2',fin);h.innerHTML='Pick up '+(P.next?'tomorrow':'today')+' at <span>'+hm(t)+'</span>';
+ list($('.lines',fin));$('output',fin).textContent=money(sum());$('#bunoff').hidden=true;
+ var im=$('img',fin),pic=items.some(function(i){return i.milk&&i.cups.length})?'cup':items.some(function(i){return i.bun&&i.cups.length})?'bun':'';
+ im.hidden=true;if(pic){im.onload=function(){im.hidden=false};im.src='stills/grounds-'+pic+'.webp'}
+ form.hidden=true;fin.hidden=false;bar();h.focus({preventScroll:true});
+ var top=$('#yours').getBoundingClientRect().top,narrow=matchMedia('(max-width:860px)').matches;if(narrow||h.getBoundingClientRect().top<0)scrollBy(0,top)};
+$('#change').onclick=function(){edit();clockwork();items.forEach(paint);$('#yh').focus()};
+$('#over').onclick=function(){items.forEach(function(i){i.cups=[]});sel.value='asap';terr.hidden=true;items.forEach(paint);say('Order cleared.');items[0].plus.focus()};
+
+/* phone: the running total stays at the bottom until the Place order button is on screen */
+var near=true,deep=false;function bar(){see.classList.toggle('on',count()>0&&!near&&deep&&fin.hidden)}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){var x=e[e.length-1];near=x.isIntersecting||x.boundingClientRect.top<0;bar()},{threshold:.5}).observe($('.bar'));new IntersectionObserver(function(e){deep=e[e.length-1].isIntersecting;bar()}).observe($('#order'))}
+form.hidden=false;clockwork();setInterval(function(){if(!document.hidden)clockwork()},10000);document.addEventListener('visibilitychange',function(){if(!document.hidden)clockwork()});
+})();
+</script>
 </body></html>

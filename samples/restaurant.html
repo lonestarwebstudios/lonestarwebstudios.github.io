@@ -1,37 +1,204 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Ember &amp; Oak | Sample site by Lonestar Web Studios</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/ember.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:A;src:url(../assets/fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Ember;src:url(../assets/fonts/ember.woff2) format("woff2");font-weight:300 800;font-display:swap;size-adjust:112%}
+@font-face{font-family:"Ember Fallback";src:local("Georgia");size-adjust:89.9%;ascent-override:137.0%;descent-override:47.3%;line-gap-override:0%}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#b3261b;--ink:#fff;--s:clamp(18px,3.4vw,52px)}
-body{background:var(--red);color:var(--ink);font:480 1.125rem/1.4 A,Arial,sans-serif;font-stretch:88%}
-a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;padding:22px var(--s);font-size:1.25rem;font-weight:560}
-header nav{display:flex;flex-wrap:wrap;gap:6px 30px}
-h1{padding:0 var(--s);margin-top:-.03em;font-weight:860;font-stretch:62%;font-size:21.4vw;line-height:.82;letter-spacing:-.022em;white-space:nowrap}
-.say{display:grid;grid-template-columns:1fr 1fr;gap:20px 5vw;padding:clamp(26px,3.6vw,56px) var(--s) clamp(40px,5vw,80px);font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.22;font-weight:520}
-main{background:#fff;color:#1b0f0d;padding:clamp(34px,4.6vw,74px) var(--s) clamp(50px,6vw,100px)}
-.menu{columns:2;column-gap:6vw}
-.menu section{break-inside:avoid;padding-bottom:42px}
-h2{font-weight:840;font-stretch:62%;font-size:clamp(2.6rem,5vw,4.8rem);line-height:.95;letter-spacing:-.01em;color:var(--red);margin-bottom:12px}
-.it{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:9px 0;border-top:1px solid #1b0f0d}
-.it b{font-weight:680;font-size:1.25rem}.it i{font-style:normal;font-weight:680;font-size:1.25rem}.it span{grid-column:1/-1;color:#5d4a46}
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:26px 5vw;padding:clamp(34px,4.6vw,74px) var(--s);font-size:clamp(1.3rem,2.1vw,2rem);line-height:1.25;font-weight:560}
-footer{padding:18px var(--s) 26px;font-size:1rem}
+:root{--red:#a3211a;--char:#1b0d07;--s:clamp(18px,3.4vw,56px)}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--char);color:#fff;font:400 1.125rem/1.4 Ember,"Ember Fallback",Georgia,serif}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.16em}
+b{font-weight:650}
+h2{font-weight:750;font-size:clamp(2.7rem,4.8vw,4.8rem);line-height:.95;letter-spacing:-.01em}
+.tel{white-space:nowrap;font-variant-numeric:tabular-nums}
+.act{font-weight:650;font-size:clamp(1.55rem,2.5vw,2.7rem);line-height:1.1}
+.act a{display:inline-block;white-space:nowrap;padding:9px 0}
+a.tel{text-decoration:none}.note a,.visit p a{display:inline-block;padding:10px 0;margin:-10px 0}
+
+.stage{background:var(--char)}
+.first::before,.last::before{content:"";position:absolute;inset:0;z-index:-1}
+.first::before{background:linear-gradient(180deg,rgba(16,6,2,.55),rgba(16,6,2,.4) 36%,rgba(16,6,2,0) 52%)}
+.last::before{background:linear-gradient(90deg,rgba(22,9,3,.62),rgba(22,9,3,.42) 32%,rgba(22,9,3,0) 56%)}
+.first,.last{padding:clamp(18px,2.4vw,40px) var(--s)}
+h1{font-weight:750;letter-spacing:-.02em;line-height:.8;white-space:nowrap;font-size:calc((100vw - 2*var(--s))/5.5);padding-top:.06em}
+h1 br{display:none}
+.under{display:flex;justify-content:space-between;align-items:baseline;gap:0 3vw;margin-top:clamp(8px,1.5vw,26px)}
+.under p:last-child{display:flex;gap:0 clamp(28px,3.4vw,60px)}
+.last{display:flex;flex-direction:column;justify-content:center}
+.state{font-weight:750;font-size:clamp(3rem,5.8vw,7.4rem);line-height:.88;letter-spacing:-.015em}
+.state span{display:block;white-space:nowrap}.state.long{font-size:clamp(2.6rem,4.4vw,6rem);line-height:.92}
+.hours{margin:clamp(16px,2vw,34px) 0;font-size:clamp(1.2rem,1.6vw,1.7rem);line-height:1.35;font-weight:500}
+.do a{display:table}
+
+.book{background:var(--red)}
+form,.booked{padding:clamp(28px,min(5.4vw,5.6vh),92px) var(--s) clamp(30px,3.6vw,60px)}
+form{padding-bottom:0}
+fieldset{border:0;display:grid;grid-template-columns:minmax(150px,24%) 1fr;margin-top:clamp(16px,min(3vw,3.2vh),44px);min-width:0}
+legend{float:left;font-weight:650;font-size:1.5rem;line-height:1.2;padding-top:9px}
+.side{grid-column:1}.opts,.note,.err{grid-column:2}
+.opts{display:grid;gap:4px 0}
+.n{grid-template-columns:repeat(8,minmax(0,1fr))}.d{grid-template-columns:repeat(5,minmax(0,1fr))}.t{grid-template-columns:repeat(7,minmax(0,1fr))}
+.opts label{-webkit-tap-highlight-color:transparent;position:relative;display:block;min-height:48px;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.opts span{display:inline-block;padding:5px 0 3px;border-bottom:5px solid transparent;font-size:clamp(1.2rem,1.75vw,1.75rem);line-height:1.2;font-variant-numeric:tabular-nums}
+.n span{font-size:clamp(2rem,3vw,3rem);line-height:1;min-width:.6em;text-align:center}
+.d small{display:block;font-size:1rem;line-height:1.1}
+.opts label:hover span{border-color:rgba(255,255,255,.5)}
+.opts input:checked+span{font-weight:750;border-color:#fff}
+.opts input:focus-visible+span{outline:2px solid #fff;outline-offset:5px}
+.note{margin-top:6px}
+.err{margin-top:10px;font-weight:650;font-size:1.25rem}.err:empty,.note:empty{display:none}
+.sum{margin:clamp(18px,min(3.6vw,3.6vh),52px) 0 clamp(16px,2vh,30px);font-weight:450;font-size:clamp(1.5rem,2.7vw,2.8rem);line-height:1.12;text-wrap:balance}
+.go{display:block;width:calc(100% + 2*var(--s));margin:0 calc(-1*var(--s));padding:clamp(18px,1.9vw,30px) var(--s);border:0;border-radius:0;background:var(--char);color:#fff;font:750 clamp(1.9rem,3.2vw,3.2rem)/1 Ember,"Ember Fallback",Georgia,serif;text-align:left;cursor:pointer}
+.go:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}.go:focus-visible{outline:3px solid #fff;outline-offset:-8px}
+.booked h2{max-width:12em;outline:0;text-wrap:balance}
+.booked p{margin:22px 0 14px;font-size:clamp(1.3rem,1.8vw,1.8rem)}
+.booked button{border:0;background:none;color:inherit;font:650 clamp(1.3rem,1.8vw,1.8rem)/1.2 Ember,"Ember Fallback",Georgia,serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em;padding:10px 0;cursor:pointer}
+[hidden]{display:none!important}
+
+main .menu{background:#fff;color:var(--char);display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto auto 1fr;column-gap:6vw;padding:0 0 clamp(50px,6vw,100px) var(--s)}
+.menu h2{color:var(--red);margin-bottom:.35em}
+.menu section{padding-top:clamp(40px,4.6vw,76px)}
+.menu .fire{grid-column:2;grid-row:1/4;padding-top:0}
+.fire img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--char);margin-bottom:clamp(28px,3.2vw,52px)}
+.menu dt{font-weight:650;font-size:1.375rem;line-height:1.2}.menu dt span{margin-left:.6em;color:var(--red);font-variant-numeric:tabular-nums}
+.menu dd{margin-bottom:18px;color:#553f36}
+.fire dt{font-size:clamp(1.7rem,2.5vw,2.5rem);line-height:1.1}.fire dd{font-size:1.25rem;margin-bottom:22px}
+.fire>*:not(img){margin-right:var(--s)}
+
+.visit{background:var(--red);padding:clamp(44px,5.6vw,96px) var(--s)}
+.visit h2{font-size:clamp(3.4rem,7.9vw,9.6rem);line-height:.88;letter-spacing:-.02em}
+.visit div{display:grid;grid-template-columns:4fr 4fr 5fr;gap:18px 4vw;margin-top:clamp(24px,3vw,48px);font-size:clamp(1.25rem,1.6vw,1.6rem);line-height:1.3}
+footer{padding:20px var(--s) 26px;font-size:1rem}
 .bar{display:none}
-@media(max-width:760px){.menu{columns:1}.say,.visit{grid-template-columns:1fr}.bar{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;background:#1b0f0d;text-align:center;font-weight:620}.bar a{padding:17px 0;text-decoration:none}footer{padding-bottom:84px}header nav a:nth-child(-n+2){display:none}}
-</style></head><body>
-<header><span>Wood-fired grill in Houston</span><nav><a href="tel:5550100100">(555) 010-0100</a><a href="#visit">Directions</a><a href="#visit">Book a table</a></nav></header>
-<h1>Ember &amp; Oak</h1>
-<div class="say"><p>Steaks, chicken and whole fish over post oak. The bar stays open after the kitchen closes.</p><p>Tuesday to Thursday, 5 to 10<br>Friday and Saturday, 5 to midnight</p></div>
-<main id="menu"><div class="menu">
-<section><h2>First</h2><div class="it"><b>Smoked bone marrow</b><i>16</i><span>Pickled shallot, grilled sourdough</span></div><div class="it"><b>Charred octopus</b><i>19</i><span>Romesco, lemon, crisp potato</span></div><div class="it"><b>Burrata and peach</b><i>14</i><span>Basil oil, black pepper</span></div></section>
-<section><h2>Off the fire</h2><div class="it"><b>Ribeye, 14 oz</b><i>52</i><span>Bone butter, jus</span></div><div class="it"><b>Half chicken</b><i>28</i><span>Brined, smoked paprika</span></div><div class="it"><b>Whole branzino</b><i>36</i><span>Burnt lemon, salsa verde</span></div></section>
-<section><h2>Sides</h2><div class="it"><b>Duck-fat potatoes</b><i>10</i><span>Rosemary, salt</span></div><div class="it"><b>Broccolini</b><i>11</i><span>Chili, garlic, parmesan</span></div><div class="it"><b>Skillet cornbread</b><i>8</i><span>Honey butter</span></div></section>
-<section><h2>After</h2><div class="it"><b>Buttermilk pie</b><i>9</i><span>Whipped cream</span></div><div class="it"><b>Pecan ice cream</b><i>8</i><span>Two scoops</span></div></section>
-</div></main>
-<div class="visit" id="visit"><p>123 Sample Street, Houston<br>Valet out front, street parking behind</p><p>Call <a href="tel:5550100100">(555) 010-0100</a> to book, or walk in and sit at the bar.</p></div>
+
+@media(max-width:760px){
+.opts{margin-top:2px}fieldset{display:block}legend{float:none;padding:0 0 4px}
+.t{grid-template-columns:repeat(4,minmax(0,1fr))}
+main .menu{display:block;padding:0 var(--s) 56px}.menu .fire{padding-top:36px}.fire img{width:calc(100% + 2*var(--s));margin:0 calc(-1*var(--s)) 30px}.fire>*:not(img){margin-right:0}
+.visit div{display:block}.visit p+p{margin-top:16px}
+.bar{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--char);text-align:center;font-weight:650;font-size:1.25rem;line-height:1.2;padding-bottom:env(safe-area-inset-bottom)}
+.bar a{padding:16px 0;text-decoration:none}.bar.off,.playing .bar{visibility:hidden}.way{display:none!important}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+/* upright pictures: the name on two lines, screen two split above and below the steak */
+@media(max-aspect-ratio:4/5){
+h1{font-size:min(calc((100vw - 2*var(--s))/2.76),calc(var(--h)*.158))}h1 br{display:inline}
+.under{display:block;margin-top:10px}.under p:last-child{justify-content:space-between;gap:12px}.act{font-size:min(6.2vw,max(1.55rem,3.7vw))}
+.under .what{font-size:max(1.25rem,2.8vw);font-weight:500}
+.first::before{background:linear-gradient(180deg,rgba(16,6,2,.5),rgba(16,6,2,.42) 34%,rgba(16,6,2,0) 48%)}
+.last::before{background:linear-gradient(180deg,rgba(16,6,2,.66),rgba(16,6,2,.6) 28%,rgba(16,6,2,0) 40%)}
+.last{justify-content:flex-start}
+.state span{display:inline}.state.long{font-size:min(11vw,calc(var(--h)*.075))}
+.state{font-size:min(11.8vw,calc(var(--h)*.075))}
+.hours{margin:12px 0 0;font-size:max(16px,min(max(1.2rem,2.6vw),calc(var(--h)*.026)));line-height:1.3}
+.do{margin-top:4px;display:flex;justify-content:space-between}
+}
+</style><link rel="stylesheet" href="scrub.css"></head><body>
+<section class="stage" data-seq="ember" data-seconds="3.6" aria-label="A ribeye comes off the fire and is sliced on an oak board">
+<picture class="one"><source media="(max-aspect-ratio: 4/5)" srcset="frames/ember-p/first.webp"><img src="frames/ember/first.webp" alt="A thick ribeye with dark grill marks on an iron grate over glowing coals" fetchpriority="high"></picture>
+<canvas aria-hidden="true"></canvas>
+<picture class="two"><source media="(max-aspect-ratio: 4/5)" srcset="frames/ember-p/last.webp"><img src="frames/ember/last.webp" alt="The ribeye on an oak board, cut into slices, pink in the middle and salted" fetchpriority="low"></picture>
+<div class="first"><h1>Ember <br>&amp; Oak</h1>
+<div class="under act"><p class="what">Wood-fired grill in Houston</p><p><a class="tel" href="tel:5550100100">(555) 010-0100</a><a href="#book">Book a table</a></p></div></div>
+<div class="last"><p class="state"><span>Dinner</span> <span>from five</span></p>
+<p class="hours">Tuesday to Thursday, 5 to 10<br>Friday and Saturday, 5 to midnight</p>
+<p class="do act"><a href="#book">Book a table</a><a class="tel" href="tel:5550100100">(555) 010-0100</a><a class="way" href="#visit">Directions</a></p></div>
+</section>
+<main>
+<section class="book" id="book" aria-labelledby="bh">
+<form novalidate>
+<h2 id="bh">Book a table</h2>
+<fieldset><legend>How many</legend><div class="opts n"></div><p class="note">More than eight? Call <a class="tel" href="tel:5550100100">(555) 010-0100</a>.</p></fieldset>
+<fieldset><legend>Day</legend><div class="opts d"></div><p class="note" id="late"></p></fieldset>
+<fieldset aria-describedby="err"><legend>Time, pm</legend><div class="opts t"></div><p class="err" id="err" role="alert"></p></fieldset>
+<p class="sum" aria-live="polite"></p>
+<button class="go">Book this table</button>
+</form>
+<div class="booked" hidden><h2 tabindex="-1"></h2><p>This is a sample. Nothing was booked.</p><button type="button">Change it</button></div>
+</section>
+<div class="menu" id="menu">
+<section><h2>First</h2><dl><dt>Smoked bone marrow <span>16</span></dt><dd>Pickled shallot, grilled sourdough</dd><dt>Charred octopus <span>19</span></dt><dd>Romesco, lemon, crisp potato</dd><dt>Burrata and peach <span>14</span></dt><dd>Basil oil, black pepper</dd></dl></section>
+<section class="fire"><img src="stills/ember-grate.webp" width="1600" height="1067" loading="lazy" alt="Glowing oak coals under an empty iron grate"><h2>Off the fire</h2><dl><dt>Ribeye, 14 oz <span>52</span></dt><dd>Bone butter, jus</dd><dt>Half chicken <span>28</span></dt><dd>Brined, smoked paprika</dd><dt>Whole branzino <span>36</span></dt><dd>Burnt lemon, salsa verde</dd></dl></section>
+<section><h2>Sides</h2><dl><dt>Duck-fat potatoes <span>10</span></dt><dd>Rosemary, salt</dd><dt>Broccolini <span>11</span></dt><dd>Chili, garlic, parmesan</dd><dt>Skillet cornbread <span>8</span></dt><dd>Honey butter</dd></dl></section>
+<section><h2>After</h2><dl><dt>Buttermilk pie <span>9</span></dt><dd>Whipped cream</dd><dt>Pecan ice cream <span>8</span></dt><dd>Two scoops</dd></dl></section>
+</div>
+<section class="visit" id="visit"><h2>123 Sample Street, Houston</h2>
+<div><p>Valet out front, street parking behind.</p><p>Tuesday to Thursday, 5 to 10<br>Friday and Saturday, 5 to midnight</p><p>Call <a class="tel" href="tel:5550100100">(555) 010-0100</a> to book, or walk in and sit at the bar. It stays open after the kitchen closes.</p></div></section>
+</main>
 <footer>Ember &amp; Oak is a made-up restaurant. Sample site by Lonestar Web Studios.</footer>
-<div class="bar"><a href="tel:5550100100">Call</a><a href="#visit">Directions</a><a href="#visit">Book</a></div>
+<nav class="bar" aria-label="Call, directions, book"><a href="tel:5550100100">Call</a><a href="#visit">Directions</a><a href="#book">Book</a></nav>
+<script src="scrub.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},form=$('form'),done=$('.booked'),days=$('.d'),times=$('.t'),err=$('#err'),shown='';
+var DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* closing hour by weekday, 0 = closed. Doors at five, last table an hour before closing. */
+var CLOSE=[0,0,22,22,22,24,24],OPEN=17;
+/* ?now=2026-12-31T17:55 sets the clock for a test */
+var set=new Date(new URLSearchParams(location.search).get('now')||NaN),skew=isNaN(set)?0:set-Date.now();
+function now(){return new Date(Date.now()+skew)}
+/* closed January 1, Thanksgiving (fourth Thursday of November) and December 25 */
+function holiday(d){var m=d.getMonth(),n=d.getDate();return m===0&&n===1?"New Year's Day":m===11&&n===25?'Christmas Day':m===10&&d.getDay()===4&&n>21&&n<29?'Thanksgiving':''}
+function closes(d){return holiday(d)?0:CLOSE[d.getDay()]}
+function at(d,min){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,min)}
+function plus(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function clock(m){var h=Math.floor(m/60);return (h>12?h-12:h)+':'+String(m%60).padStart(2,'0')}
+function slots(d){var a=[],n=now();for(var m=OPEN*60;m<=(closes(d)-1)*60;m+=30)if(at(d,m)>n)a.push(m);return a}
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function full(d){return DAY[d.getDay()]+', '+MON[d.getMonth()]+'\u00a0'+d.getDate()}
+function picked(n){var e=form.querySelector('[name='+n+']:checked');return e?e.value:''}
+function radio(name,value,html,label,on){return '<label><input type="radio" name="'+name+'" value="'+value+'" aria-label="'+label+'"'+(on?' checked':'')+'><span>'+html+'</span></label>'}
+
+function state(){
+ var n=now(),c=closes(n),i=0,d;
+ if(c&&n>=at(n,OPEN*60)&&n<at(n,c*60))return 'Open|until '+(c===24?'midnight':'ten');
+ if(c&&n<at(n,OPEN*60))return 'Opens today|at five';
+ do d=plus(n,++i);while(!closes(d));
+ return 'Opens '+DAY[d.getDay()]+'|at five';
+}
+var dates={};
+function drawDays(){
+ var t=now(),old=picked('day'),list=[],shut='',i,d;dates={};
+ for(i=0;i<14;i++){d=plus(t,i);if(i&&holiday(d)&&CLOSE[d.getDay()])shut='Closed '+full(d)+', for '+holiday(d)+'.';if(slots(d).length){list.push(d);dates[key(d)]=d}}
+ if(!dates[old])old=key(list[0]);
+ days.innerHTML=list.map(function(d){return radio('day',key(d),'<small>'+DAY[d.getDay()].slice(0,3)+'</small>'+MON[d.getMonth()].slice(0,3)+' '+d.getDate(),full(d),key(d)===old)}).join('');
+ list.forEach(function(d,i){days.children[i].style.gridColumnStart=d.getDay()-1});      // Tuesdays under Tuesdays
+ var c=closes(t),h=holiday(t);$('#late').textContent=((h?'Closed today for '+h+'.':!c?'Closed today. We are open Tuesday to Saturday.':slots(t).length?'':'Too late to book for today. The last table is an hour before we close.')+' '+shut).trim();
+}
+function drawTimes(){
+ var d=dates[picked('day')],old=+picked('time');
+ times.innerHTML=slots(d).map(function(m){return radio('time',m,clock(m),clock(m)+' pm',m===old)}).join('');
+}
+function words(){var d=dates[picked('day')],m=picked('time');return 'Table for '+picked('party')+' on '+full(d)+(m?' at '+clock(+m)+'\u00a0pm':'')}
+function sum(){var s=words()+(picked('time')?'.':'. Choose a time.'),e=$('.sum');if(e.textContent!==s)e.textContent=s}
+/* once a minute: the opening line, and drop days and times that have passed */
+function tick(){
+ var s=state(),e=$('.state');if(e.dataset.s!==s){e.dataset.s=s;s=s.split('|');e.classList.toggle('long',s[0].length>12);e.innerHTML='<span>'+s[0]+'</span> <span>'+s[1]+'</span>'}
+ var n=now(),k=key(n)+'|'+slots(n).length;if(k===shown||!done.hidden)return;
+ var f=document.activeElement,name=form.contains(f)&&f.name,val=f&&f.value;shown=k;drawDays();drawTimes();sum();
+ if(name==='day'||name==='time'){f=form.querySelector('[name='+name+'][value="'+val+'"]')||form.querySelector('[name='+name+']');if(f)f.focus({preventScroll:true})}
+}
+$('.n').innerHTML=[1,2,3,4,5,6,7,8].map(function(n){return radio('party',n,n,n===1?'1 person':n+' people',n===2)}).join('');
+tick();setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
+
+form.addEventListener('change',function(e){if(e.target.name==='day')drawTimes();if(picked('time'))err.textContent='';sum()});
+form.addEventListener('submit',function(e){
+ e.preventDefault();var had=picked('time');tick();
+ if(!picked('time')){err.textContent=had?'That time has just passed. Choose another.':'Choose a time for your table.';times.querySelector('input').focus();return}
+ done.querySelector('h2').textContent=words()+'.';form.hidden=true;done.hidden=false;dock();
+ $('#book').scrollIntoView({block:'start',behavior:'instant'});done.querySelector('h2').focus({preventScroll:true});
+});
+done.querySelector('button').addEventListener('click',function(){
+ done.hidden=true;form.hidden=false;dock();tick();$('#book').scrollIntoView({block:'start',behavior:'instant'});form.querySelector('[name=party]:checked').focus({preventScroll:true});
+});
+
+/* the phone bar stays away while the opening plays (scrub.css state) and while the form is being filled in */
+var bar=$('.bar'),filling=false;function dock(){bar.classList.toggle('off',filling&&!form.hidden)}
+if('IntersectionObserver' in window)new IntersectionObserver(function(l){filling=l[l.length-1].isIntersecting;dock()},{rootMargin:'-88% 0px -12px 0px'}).observe($('#book'));
+})();
+</script>
 </body></html>

@@ -1,0 +1,14 @@
+/* The opening shared by the three samples: two ordinary screens. .one is the picture on screen one, .two the picture on screen two.
+   While it plays (html.playing) the pictures and .last are fixed over the first screen; when it is over (html.done) the canvas sits on screen two. */
+.stage{--h:max(100vh,460px);position:relative;height:calc(2*var(--h))}
+@supports(height:1svh){.stage{--h:max(100svh,460px)}}
+.stage picture,.stage canvas,.stage>.first,.stage>.last{position:absolute;left:0;top:0;width:100%;height:var(--h)}
+.stage .two,.stage>.last,.done .stage canvas,.still .stage canvas{top:var(--h)}
+.stage img{display:block;width:100%;height:100%;object-fit:cover}
+.stage canvas{display:block;opacity:0;pointer-events:none}
+.done .stage canvas,.still .stage canvas{z-index:1}
+.stage>.first,.stage>.last{z-index:2}
+.playing .stage::before{content:"";position:fixed;inset:0;background:inherit}
+.playing .stage picture,.playing .stage canvas,.playing .stage>.last{position:fixed;top:0}
+.playing .stage .one,.playing .stage canvas,.playing .stage[data-words=own]>.last{transform:translateY(var(--y,0))}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
